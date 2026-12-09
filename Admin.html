@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDC Ekagram Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f5fb;color:#26334a}
+header{background:#244b91;color:white;padding:20px}
+header h2{margin:0}
+.container{padding:20px;max-width:900px;margin:auto}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #ddd}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:7px}
+button{background:#3157a4;color:white;border:0;padding:13px 18px;border-radius:7px;width:100%;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{padding:18px;border-radius:10px;background:#eaf1ff}
+.stat h2{color:#3157a4;margin:8px 0}
+.menu button{margin:5px 0;text-align:left}
+.hidden{display:none}
+.note{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+
+<header>
+<h2>CDC EKAGRAM</h2>
+<p>Child Development Center</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="login">
+<h2>Admin Login</h2>
+<p>Welcome to Admin Portal</p>
+<p class="note">यह केवल Demo Login है। अभी वास्तविक सुरक्षा चालू नहीं है।</p>
+<button onclick="openDashboard()">Open Demo Dashboard</button>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="card">
+<h2>Admin Dashboard</h2>
+<p>Welcome, Administrator!</p>
+</div>
+
+<div class="grid">
+<div class="stat">
+Total Children
+<h2>0</h2>
+</div>
+<div class="stat">
+Total Employees
+<h2>0</h2>
+</div>
+<div class="stat">
+Present Today
+<h2>0</h2>
+</div>
+<div class="stat">
+Absent Today
+<h2>0</h2>
+</div>
+</div>
+
+<div class="card menu">
+<h3>Management</h3>
+<button onclick="showMessage('Child Management')">Child Management</button>
+<button onclick="showMessage('Employee Management')">Employee Management</button>
+<button onclick="showMessage('Attendance Management')">Attendance Management</button>
+<button onclick="showMessage('Attendance Reports')">Reports</button>
+<button onclick="showMessage('Settings')">Settings</button>
+</div>
+
+<div class="card">
+<button onclick="logout()">Logout</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function openDashboard(){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('dashboard').classList.remove('hidden');
+}
+function logout(){
+ document.getElementById('dashboard').classList.add('hidden');
+ document.getElementById('login').classList.remove('hidden');
+}
+function showMessage(name){
+ alert(name + ' feature will be connected in the next step.');
+}
+</script>
+
+</body>
+</html>
